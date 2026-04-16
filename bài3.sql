@@ -1,0 +1,17 @@
+CREATE DATABASE session_02btvn03;
+USE session_02btvn03;
+CREATE TABLE CUSTOMERS (
+    CustomerID INT PRIMARY KEY AUTO_INCREMENT,
+    FullName VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    Age INT CHECK (Age >= 0 AND Age <= 120)
+);
+
+CREATE TABLE ORDERS (
+    OrderID INT PRIMARY KEY,
+    OrderDate DATE NOT NULL ,
+    TotalAmount DECIMAL(10,2) NOT NULL CHECK (TotalAmount >= 0),
+    CustomerID INT NOT NULL,
+    FOREIGN KEY (CustomerID) REFERENCES CUSTOMERS(CustomerID)
+);
+
